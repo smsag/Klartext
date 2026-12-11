@@ -88,16 +88,20 @@ for (const sel of cellRules) {
   }
 }
 // The space before a task's text stays in the body face: the label takes the
-// body's space off the column and pads back what a narrow space leaves, so the
-// box keeps its place and the text its edge in either body.
+// body's space off the column, so the text keeps its edge in either body, and
+// the box is placed from the label's start, so the space cannot move it.
 for (const metric of ["--klartext-space-advance", "--klartext-cap-height"]) {
   if (!all.some(({ arms, body }) => arms.includes("body.klartext-body-sans") && body.includes(`${metric}:`))) {
     failures.push(`Body Font → Sans does not restate ${metric}: the task box and its text would sit on the monospace body's metrics`);
   }
 }
 const label = ".markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label";
-if (!reads(label, "var(--klartext-space-advance)") || !/padding-inline-end:[^;]*0\.6 - var\(--klartext-space-advance\)/.test(all.filter(({ arms }) => arms.includes(label)).map(({ body }) => body).join(""))) {
-  failures.push("the Live Preview task label does not size itself from --klartext-space-advance with the end padding: under a sans body the box or the text leaves its place");
+const bodyOf = (sel) => all.filter(({ arms }) => arms.includes(sel)).map(({ body }) => body).join(";");
+if (!reads(label, "var(--klartext-space-advance)") || !/justify-content:\s*flex-start/.test(bodyOf(label))) {
+  failures.push("the Live Preview task label does not size itself from --klartext-space-advance with the box at its start: under a sans body the box or the text leaves its place");
+}
+if (!/margin-inline-start:\s*calc\(var\(--klartext-col\)[^;]*--klartext-marker-axis/.test(bodyOf(`${label} .task-list-item-checkbox`))) {
+  failures.push("the Live Preview task box is not placed from the label's start onto the marker axis: its place would follow the body's space");
 }
 if (!reads("body.klartext-body-sans", "--font-text-theme: var(--klartext-heading-font)")) {
   failures.push("Body Font → Sans does not point --font-text-theme at --klartext-heading-font");

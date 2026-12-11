@@ -339,6 +339,11 @@ body {
      this offset, so the drawn line sits one pixel to the right of it: the
      offset is the axis minus that pixel, and the line lands ON the axis. */
   --indentation-guide-editing-indent: calc(var(--klartext-marker-axis) - 1px);
+  /* The HANG: how far a heading starts left of the text edge, so its first
+     letter sits on the marker axis, the quote bar's line. Top-level marks
+     hang a whole column, so all text shares one edge.
+     See docs/notes/hanging-marks.md. */
+  --klartext-heading-hang:  calc(var(--klartext-col) - var(--klartext-marker-axis) - var(--klartext-rule-width) / 2);
   --readability-blockquote-spacing: var(--klartext-block-gap);
   /* The gap BELOW a block in Reading view: the paragraph gap, one length for
      the whole block family (see READING VIEW). */
@@ -918,7 +923,9 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
   box-sizing: border-box;
   width: var(--klartext-heading-prefix);
   margin-left: calc(-1 * var(--klartext-heading-prefix));   /* == -width → net advance 0 */
-  padding-right: var(--klartext-cell);                       /* the gap to the heading text: one cell, the same gap every list mark keeps */
+  /* The badge ends one cell before the mark column: the heading moved left
+     by the hang, so the padding gives that back, plus the bearing below. */
+  padding-right: calc(var(--klartext-col) + var(--klartext-cell) - var(--klartext-heading-hang) - var(--klartext-font-size) * 0.04);
   text-align: right;                                         /* marker against the text */
   vertical-align: baseline;                                  /* on the headline's baseline */
   font-family: var(--klartext-cell-font);
@@ -935,6 +942,16 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-4::before { content: "#\2084"; }  /* #₄ */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-5::before { content: "#\2085"; }  /* #₅ */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6::before { content: "#\2086"; }  /* #₆ */
+
+/* 3a) The heading starts on the marker axis, the quote bar's line, in both
+       modes; 0.04 heading em takes up a capital's side bearing. Only a
+       note's own headings: one in a callout stays inside it. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header {
+  margin-inline-start: calc(-1 * var(--klartext-heading-hang) - 0.04em) !important;
+}
+.markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-inline-start: calc(-1 * var(--klartext-heading-hang) - 0.04em);
+}
 
 /* 4) The fold chevron on heading lines. Obsidian puts its right edge on the
       line start; shifted left by the marker's width (2ch at body size) plus
@@ -972,7 +989,7 @@ body.is-mobile .markdown-reading-view > .markdown-preview-view {   /* the note i
   padding-right: calc(var(--file-margins-x) + var(--klartext-marker-width));
 }
 body.is-mobile .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header::before {
-  padding-right: calc(var(--klartext-font-size) * 0.4);
+  padding-right: calc(var(--klartext-col) - var(--klartext-heading-hang) + var(--klartext-font-size) * (0.2 - 0.04));   /* in the file margin, a fifth of a body em clear of the mark column */
 }
 body.is-mobile .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator {
   margin-inline-end: 0;
@@ -1531,6 +1548,11 @@ blockquote,
 /* A quote inside a quote steps in by one column through the same rule: its
    bar on the axis of the next column, its text one column further in. It
    keeps the outer quote's size rather than shrinking again. */
+/* A top-level quote hangs its bar a column out, so its text starts on the
+   paragraph edge. */
+.markdown-preview-view .markdown-preview-sizer > div > blockquote {
+  margin-left: calc(var(--klartext-marker-axis) - var(--klartext-col)) !important;
+}
 .markdown-preview-view blockquote blockquote {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
@@ -1701,6 +1723,11 @@ hr,
 .markdown-rendered ol > li {
   margin-inline-start: var(--klartext-col);
 }
+/* A top-level list hangs its marks in the margin, so its text starts on the
+   paragraph edge. Lists in a quote, callout or item keep their column. */
+.markdown-preview-sizer > div > :is(ul, ol) > li {
+  margin-inline-start: 0;
+}
 /* Numbering: the counter alone, no dot, right-aligned in the column, as a
    ::before float like the bullet's .list-bullet box. Not ::marker content:
    WebKit (iOS/macOS) honours only color and font-size there and paints
@@ -1750,8 +1777,9 @@ hr,
 .markdown-rendered li.task-list-item > .task-list-item-checkbox,
 .markdown-rendered li.task-list-item > p > .task-list-item-checkbox {
   top: 0;
-  margin-inline-start: calc(-1 * (var(--klartext-cell) + var(--checkbox-size)));
-  margin-inline-end: var(--klartext-cell);
+  /* Centred on the marker axis, the quote bar's line, then the text edge. */
+  margin-inline-start: calc(-1 * (var(--klartext-col) - var(--klartext-marker-axis) - var(--klartext-rule-width) / 2 + var(--checkbox-size) / 2));
+  margin-inline-end: calc(var(--klartext-col) - var(--klartext-marker-axis) - var(--klartext-rule-width) / 2 - var(--checkbox-size) / 2);
   vertical-align: var(--klartext-checkbox-align);
 }
 /* A numbered task has two marks, as in Live Preview: the number in the item's
@@ -1832,24 +1860,26 @@ hr,
 }
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label {
   display: inline-flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   box-sizing: border-box;
   /* The column less the space Obsidian leaves before the text, in the
      body's own face, so the text lands on the edge in either body. The
-     end padding makes up a space narrower than a cell, so the box stays
-     one cell short of the text, where every other mark sits. */
+     box is placed from the start (below), so no end padding. */
   width: calc(var(--klartext-col) - var(--klartext-font-size) * var(--klartext-space-advance));
-  padding-inline-end: calc(var(--klartext-font-size) * (0.6 - var(--klartext-space-advance)));
+  padding-inline-end: 0;
   margin: 0;
   /* The label is exactly the box's height, so it takes the box's place. */
   vertical-align: var(--klartext-checkbox-align);
 }
 /* `top: 0` cancels Obsidian's relative nudge (−1/12 em): the label already
-   puts the box on the cap-height centre, and the nudge lifted it ~1.5px above
-   the number and the text. */
+   puts the box on the cap-height centre. The start margin centres the box
+   on the marker axis, the quote bar's line; the label starts two cells
+   before the column, behind the hidden "- " token. */
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label .task-list-item-checkbox {
+  flex-shrink: 0;
   margin: 0;
+  margin-inline-start: calc(var(--klartext-col) - 2 * var(--klartext-cell) + var(--klartext-marker-axis) + var(--klartext-rule-width) / 2 - var(--checkbox-size) / 2);
   top: 0;
 }
 
@@ -1902,6 +1932,15 @@ hr,
 }
 .markdown-source-view.mod-cm6 .cm-hmd-list-indent > .cm-indent-spacing {
   word-spacing: normal;
+}
+
+/* HANGING MARKS (Live Preview): a list or quote line starts a column out,
+   so its mark sits in the margin and its text on the paragraph edge.
+   !important because Obsidian zeroes every line margin with one.
+   See docs/notes/hanging-marks.md. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  margin-inline-start: calc(-1 * var(--klartext-col)) !important;
 }
 
 /* The list tree line (Live Preview), drawn entirely by the theme, since
@@ -2914,6 +2953,12 @@ body.is-mobile .mobile-toolbar-floating-options {
    in the cascade; only the start margin, the widget keeps its own rhythm. */
 .markdown-source-view.mod-cm6 .callout {
   margin-inline-start: var(--klartext-marker-axis);
+}
+/* A top-level callout hangs its rule a column out, like a quote bar, so its
+   text starts on the paragraph edge. A nested callout keeps the axis. */
+.markdown-preview-sizer > div > .callout,
+.markdown-source-view.mod-cm6 .cm-callout > .markdown-rendered > .callout {
+  margin-inline-start: calc(var(--klartext-marker-axis) - var(--klartext-col));
 }
 
 /* No box border/shadow on hover — keep only the coloured left rule */

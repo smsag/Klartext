@@ -243,6 +243,8 @@ body {
   --klartext-marker-axis:   round(calc(var(--klartext-font-size) * 0.6 * (var(--klartext-marker-column) - 1.5)), 1px);
 
   --indentation-guide-editing-indent: calc(var(--klartext-marker-axis) - 1px);
+
+  --klartext-heading-hang:  calc(var(--klartext-col) - var(--klartext-marker-axis) - var(--klartext-rule-width) / 2);
   --readability-blockquote-spacing: var(--klartext-block-gap);
 
   --klartext-block-bottom:  calc(var(--klartext-p-gap) * var(--klartext-blank-line));
@@ -628,7 +630,8 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
   box-sizing: border-box;
   width: var(--klartext-heading-prefix);
   margin-left: calc(-1 * var(--klartext-heading-prefix));
-  padding-right: var(--klartext-cell);
+
+  padding-right: calc(var(--klartext-col) + var(--klartext-cell) - var(--klartext-heading-hang) - var(--klartext-font-size) * 0.04);
   text-align: right;
   vertical-align: baseline;
   font-family: var(--klartext-cell-font);
@@ -645,6 +648,13 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-4::before { content: "#\2084"; }
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-5::before { content: "#\2085"; }
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6::before { content: "#\2086"; }
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header {
+  margin-inline-start: calc(-1 * var(--klartext-heading-hang) - 0.04em) !important;
+}
+.markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-inline-start: calc(-1 * var(--klartext-heading-hang) - 0.04em);
+}
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator {
   margin-inline-end: calc(var(--klartext-font-size) * 1.2 + var(--klartext-cell));
@@ -666,7 +676,7 @@ body.is-mobile .markdown-reading-view > .markdown-preview-view {
   padding-right: calc(var(--file-margins-x) + var(--klartext-marker-width));
 }
 body.is-mobile .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header::before {
-  padding-right: calc(var(--klartext-font-size) * 0.4);
+  padding-right: calc(var(--klartext-col) - var(--klartext-heading-hang) + var(--klartext-font-size) * (0.2 - 0.04));
 }
 body.is-mobile .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator {
   margin-inline-end: 0;
@@ -1070,6 +1080,9 @@ blockquote,
   background: transparent;
 }
 
+.markdown-preview-view .markdown-preview-sizer > div > blockquote {
+  margin-left: calc(var(--klartext-marker-axis) - var(--klartext-col)) !important;
+}
 .markdown-preview-view blockquote blockquote {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
@@ -1196,6 +1209,10 @@ hr,
   margin-inline-start: var(--klartext-col);
 }
 
+.markdown-preview-sizer > div > :is(ul, ol) > li {
+  margin-inline-start: 0;
+}
+
 .markdown-rendered ol {
   list-style: none;
 }
@@ -1233,8 +1250,9 @@ hr,
 .markdown-rendered li.task-list-item > .task-list-item-checkbox,
 .markdown-rendered li.task-list-item > p > .task-list-item-checkbox {
   top: 0;
-  margin-inline-start: calc(-1 * (var(--klartext-cell) + var(--checkbox-size)));
-  margin-inline-end: var(--klartext-cell);
+
+  margin-inline-start: calc(-1 * (var(--klartext-col) - var(--klartext-marker-axis) - var(--klartext-rule-width) / 2 + var(--checkbox-size) / 2));
+  margin-inline-end: calc(var(--klartext-col) - var(--klartext-marker-axis) - var(--klartext-rule-width) / 2 - var(--checkbox-size) / 2);
   vertical-align: var(--klartext-checkbox-align);
 }
 
@@ -1293,19 +1311,21 @@ hr,
 }
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label {
   display: inline-flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   box-sizing: border-box;
 
   width: calc(var(--klartext-col) - var(--klartext-font-size) * var(--klartext-space-advance));
-  padding-inline-end: calc(var(--klartext-font-size) * (0.6 - var(--klartext-space-advance)));
+  padding-inline-end: 0;
   margin: 0;
 
   vertical-align: var(--klartext-checkbox-align);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label .task-list-item-checkbox {
+  flex-shrink: 0;
   margin: 0;
+  margin-inline-start: calc(var(--klartext-col) - 2 * var(--klartext-cell) + var(--klartext-marker-axis) + var(--klartext-rule-width) / 2 - var(--checkbox-size) / 2);
   top: 0;
 }
 
@@ -1336,6 +1356,11 @@ hr,
 }
 .markdown-source-view.mod-cm6 .cm-hmd-list-indent > .cm-indent-spacing {
   word-spacing: normal;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  margin-inline-start: calc(-1 * var(--klartext-col)) !important;
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line {
@@ -2039,6 +2064,11 @@ body.is-mobile .mobile-toolbar-floating-options {
 
 .markdown-source-view.mod-cm6 .callout {
   margin-inline-start: var(--klartext-marker-axis);
+}
+
+.markdown-preview-sizer > div > .callout,
+.markdown-source-view.mod-cm6 .cm-callout > .markdown-rendered > .callout {
+  margin-inline-start: calc(var(--klartext-marker-axis) - var(--klartext-col));
 }
 
 .callout:hover,

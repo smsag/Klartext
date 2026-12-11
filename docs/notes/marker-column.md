@@ -1,10 +1,10 @@
 # Marker column
 
-The marker column starts ON the text edge: the mark is part of the text flow, and only the #ₙ heading badge hangs outside it. It is a whole number of character cells of the monospace body wide (Style Settings: Marker Column; two by default, four as an option), stored in `--klartext-marker-column` and resolved to a length in `--klartext-col`.
+The marker column holds every mark. At the top level it hangs in the margin, so the text of every block starts on the paragraph edge (see `docs/notes/hanging-marks.md`); a nested level starts on its parent's text edge. It is a whole number of character cells of the monospace body wide (Style Settings: Marker Column; two by default, four as an option), stored in `--klartext-marker-column` and resolved to a length in `--klartext-col`.
 
 - Its last cell is always blank, the gap. Every mark is right-aligned against that gap cell, so the dash, the last digit and the checkbox all end one cell before the text.
 - At two cells a dash or a single digit is flush with the edge and "10" hangs its first digit into the margin; at four cells three digits fit inside and a single digit sits two cells in.
-- Every hanging block (bulleted, numbered, task, quote, callout) starts its text at the column's far edge, in both modes and in every editing state; nested items step by one column.
+- Every hanging block (bulleted, numbered, task, quote, callout) starts its text at the column's far edge, in both modes and in every editing state; nested items step by one column. The task box is the exception to right-alignment: it is centred on the marker axis.
 
 In Live Preview the column is the marker token itself: an inline-block one column wide, end-aligned, whose source characters stay in normal flow (hidden by the Klartext Marks face, see EMBEDDED FONTS). Its content ends on the column's far edge, so the caret at the end of the marker sits where the text begins. Obsidian measures each line's hanging indent from that same caret (see LISTS), so wrapped lines land on the same edge by construction.
 

@@ -12,6 +12,13 @@ Every mark is laid out on one character cell of JetBrains Mono, `--klartext-cell
 - **Spaces in a list indent.** `word-spacing` on `.cm-hmd-list-indent` sizes a space from `--klartext-cell`.
 - **The heading badge `#ₙ`, the dash, Reading view's numbers and the `<details>` mark.** They are drawn by the theme and sized against the column.
 
+## Two metrics follow the body
+
+Two things stay in the body face, so the theme restates their metrics when the body changes (`--klartext-space-advance`, `--klartext-cap-height`, set in FONTS):
+
+- **The space before a task's text.** Live Preview turns `[ ]` into a checkbox widget. The space after it opens the text span (`<span class="cm-list-1"> Ask at…</span>`), so its width is the body face's: 0.6em in JetBrains Mono, 0.265em in Fira Sans. The checkbox label is the column less that space. Before the label read the space from the body face, a sans body put task text 6px left of list text at a 16px body.
+- **The cap height a task box centres on.** 0.73em in JetBrains Mono, 0.689em in Fira Sans.
+
 Obsidian measures the hanging indent of a list line from the caret position after the marker token. A token in the cell face therefore puts the indent on the same edge in both bodies.
 
 ## What follows the body
@@ -26,7 +33,11 @@ Neither face is scaled. At the same size, Fira Sans has an x-height of 527 again
 
 Fira Sans Italic 400 and 700, latin and latin-ext, are embedded from `@fontsource/fira-sans` 5.3.1. Their version (4.203), metrics and glyph coverage match the upright files already in `fonts/`. CSS font matching handles the weights without a face of their own: a 500 italic resolves to 400, and a 600 italic (Obsidian's bold) resolves to 700.
 
-## Not yet measured in Obsidian
+## Measured
 
-- Lists, tasks, quotes and callouts in both bodies: the text edge, the wrap edge and the caret.
+Obsidian 1.15.1 (Linux), 16px body, Live Preview and Reading view, mono and sans: the x where text starts was identical in all four for paragraphs (587.6px), list items, numbered items, tasks open and done, and quotes (606.8px), and nested items (626px).
+
+## Not yet measured
+
+- Phone and tablet classes, and dark mode measured rather than looked at.
 - Tables. `--table-column-min-width: 11ch` reads the body's `ch`, which is narrower in Fira Sans, so the minimum column narrows too.

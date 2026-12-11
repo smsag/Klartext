@@ -104,6 +104,8 @@ settings:
    See docs/notes/sans-body.md. */
 body.klartext-body-sans {
   --font-text-theme: var(--klartext-heading-font);
+  --klartext-space-advance: 0.265;   /* Fira Sans: 265 of 1000 units */
+  --klartext-cap-height:    0.689;
 }
 
 /* ------------------------------------------------------------------
@@ -296,6 +298,11 @@ body {
   --klartext-marker-column: 2;        /* Style Settings → Marker Column writes this (named after the setting id) */
   --klartext-col:           calc(var(--klartext-font-size) * 0.6 * var(--klartext-marker-column));
   --klartext-cell:          calc(var(--klartext-font-size) * 0.6);   /* one character cell of the body face */
+  /* Two metrics of the BODY face, in em, which a sans body restates (see
+     FONTS): the space Obsidian keeps before a task's text, and the cap
+     height a task box centres on. JetBrains Mono: a space is one cell. */
+  --klartext-space-advance: 0.6;
+  --klartext-cap-height:    0.73;
   /* ONE INDENT LEVEL, as rendered. Obsidian sets `tab-size` to a LENGTH on
      list lines, so a tab is exactly --list-indent wide; a space in a list
      indent is sized to one --klartext-tab-size-th of that (see LISTS), so a
@@ -1816,19 +1823,21 @@ hr,
 .markdown-rendered {
   --checkbox-size: var(--klartext-checkbox-size);
   /* Where a task box sits on its line: its centre on half the CAP height of
-     the body face (JetBrains Mono: 0.73em, digits the same). Not
+     the body face (--klartext-cap-height; digits the same). Not
      `vertical-align: middle`: that centres on half the x-height, so the box
      reads low beside a capital or digit. Written as the box's bottom edge,
      and set here, where --checkbox-size is the theme's (on body it is still
      Obsidian's). */
-  --klartext-checkbox-align: calc(var(--klartext-font-size) * 0.73 / 2 - var(--checkbox-size) / 2);
+  --klartext-checkbox-align: calc(var(--klartext-font-size) * var(--klartext-cap-height) / 2 - var(--checkbox-size) / 2);
 }
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label {
   display: inline-flex;
   justify-content: flex-end;
   align-items: center;
   box-sizing: border-box;
-  width: calc(var(--klartext-col) - var(--klartext-cell));
+  /* The column less the space Obsidian leaves before the text, in the
+     body's own face, so the text lands on the edge in either body. */
+  width: calc(var(--klartext-col) - var(--klartext-font-size) * var(--klartext-space-advance));
   margin: 0;
   /* The label is exactly the box's height, so it takes the box's place. */
   vertical-align: var(--klartext-checkbox-align);

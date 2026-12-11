@@ -85,6 +85,8 @@ settings:
 
 body.klartext-body-sans {
   --font-text-theme: var(--klartext-heading-font);
+  --klartext-space-advance: 0.265;
+  --klartext-cap-height:    0.689;
 }
 
 body.theme-light,
@@ -222,6 +224,9 @@ body {
   --klartext-marker-column: 2;
   --klartext-col:           calc(var(--klartext-font-size) * 0.6 * var(--klartext-marker-column));
   --klartext-cell:          calc(var(--klartext-font-size) * 0.6);
+
+  --klartext-space-advance: 0.6;
+  --klartext-cap-height:    0.73;
 
   --klartext-tab-size:      4;
   --klartext-indent-unit:   var(--list-indent);
@@ -1284,14 +1289,15 @@ hr,
 .markdown-rendered {
   --checkbox-size: var(--klartext-checkbox-size);
 
-  --klartext-checkbox-align: calc(var(--klartext-font-size) * 0.73 / 2 - var(--checkbox-size) / 2);
+  --klartext-checkbox-align: calc(var(--klartext-font-size) * var(--klartext-cap-height) / 2 - var(--checkbox-size) / 2);
 }
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label {
   display: inline-flex;
   justify-content: flex-end;
   align-items: center;
   box-sizing: border-box;
-  width: calc(var(--klartext-col) - var(--klartext-cell));
+
+  width: calc(var(--klartext-col) - var(--klartext-font-size) * var(--klartext-space-advance));
   margin: 0;
 
   vertical-align: var(--klartext-checkbox-align);

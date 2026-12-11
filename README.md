@@ -25,13 +25,14 @@ one file and follow Obsidian's own light/dark setting.
   box, a quote its bar. A collapsible section opens with `+` and closes with `−`. A
   code block is headed by `</>` and its language as typed, between two hairlines.
   None of these are images, so they scale with your text size and match the body face.
-- **One left edge.** Headings and prose start on the paragraph edge, and every mark
-  sits right there, in the text flow: the dash, the number, the checkbox, the quote
-  bar. Their text starts one marker column further in — the same edge for lists,
-  tasks, quotes and callouts — and keeps it whether you are reading the note,
-  editing another line, or editing that very line. Wrapped lines return to that
-  edge. Nested items step in by exactly one column, so a nested mark starts where
-  its parent's text starts. Only the heading badge hangs outside the text.
+- **One left edge.** Every block starts its text on the same edge: the title, the
+  properties, paragraphs, list items, numbered items, tasks, quotes and callouts.
+  The marks hang in the margin to its left: the dash and the number one column out, the quote bar and the callout rule
+  on one vertical line, the task box centred on that line, and a heading starts on it
+  too. The text keeps its edge whether you are reading the note, editing another
+  line, or editing that very line. Wrapped lines return to that edge. Nested items
+  step in by exactly one column, so a nested mark starts where its parent's text
+  starts. See `docs/notes/hanging-marks.md`.
 - **Images align from the alt text.** `![Map | center | 750](map.png)` centres the
   image, `right` and `left` do what they say, and a wikilink embed takes the same
   word: `![[map.png|center|750]]`. Put the word before the width — Obsidian reads
@@ -76,8 +77,9 @@ one file and follow Obsidian's own light/dark setting.
 - [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) for the
   options below. The theme works without it, at the defaults.
 - No font installation. JetBrains Mono ships inside the stylesheet as a 400–700
-  variable face, upright and italic, so bold and bold-italic are real faces rather
-  than synthesized.
+  variable face, upright and italic, and Fira Sans in 400–700 upright with italic
+  400 and 700. Bold and bold-italic are real faces rather than synthesized, in
+  either body face.
 
 ## Installation
 
@@ -113,7 +115,8 @@ setting lives in both.
 | Line Height | 1.6 | Body leading |
 | Marker Column | Two characters | Width of the column that holds the marks. Two: a dash or a single digit is flush with the text edge, numbers from 10 hang into the margin. Four: three digits fit inside, right-aligned |
 | Hide Heading Level Marks | off | Removes the `#₁`…`#₆` marks from Live Preview's margin and puts the fold arrow back where Obsidian has it. The margin column stays, so nothing else moves |
-| Note Title Font | Body monospace | The note's own title, which carries the h1 size and weight: the body face, or the heading face (Fira Sans) to match the headings below it |
+| Body Font | Monospace | The face of the note's text: JetBrains Mono, or Fira Sans, the face of the headings. The marks (dash, number, checkbox, heading badge, quote bar) stay in JetBrains Mono either way, so every block keeps its left edge |
+| Note Title Font | Body face | The note's own title, which carries the h1 size and weight: the body face (monospace or sans, as Body Font sets it), or the heading face (Fira Sans) to match the headings below it |
 
 ### Obsidian's own settings
 
@@ -128,7 +131,7 @@ sidebars does not reach into the note. In detail:
 |---|---|
 | Appearance → Interface font | Followed by the interface: sidebars, tabs, menus, dialogs, the status bar. Fira Sans when it is empty. **Not by the note's headings**, callout titles, embed titles, or a note title set to the heading face: those are the note's type, paired with the body, and stay Fira Sans |
 | Appearance → Monospace font | Followed: inline code, code blocks and math source. JetBrains Mono when it is empty |
-| Appearance → Text font | **Ignored.** The body stays JetBrains Mono, because every mark (the dash, the number, the checkbox, the heading badge) is placed on one character cell of the body face; a proportional face would pull them off the text edge |
+| Appearance → Text font | **Ignored.** The body is JetBrains Mono, or Fira Sans with Body Font set to sans. Every mark (the dash, the number, the checkbox, the heading badge) is placed on one character cell of JetBrains Mono and stays in that face. Another body face is a theme decision, tested against the marks, so a font picked here does not reach the note |
 | Appearance → Font size | Followed on the desktop. **On a phone or tablet Mobile Body Text Size replaces it**, because the slider syncs with the vault and one value cannot serve both screens |
 | Editor → Tab indent size | Applies to code and plain indented lines, **not to list levels**: a nested item steps in by one marker column whatever the tab size (`--list-indent` changes that step) |
 

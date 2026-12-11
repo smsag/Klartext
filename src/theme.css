@@ -2248,6 +2248,74 @@ a.tag {
 }
 
 /* ------------------------------------------------------------------
+   RIGHT SIDEBAR — LINKED NOTES
+   ------------------------------------------------------------------ */
+/* Obsidian's Backlinks and Outgoing links panels, read as one list of notes
+   like the file explorer: a faint group label, rows of one weight and
+   height, no link icons, no cards around excerpts and no yellow. A link
+   that leads nowhere yet is faint. See docs/notes/linked-notes-panel.md. */
+:is(.backlink-pane, .outgoing-link-pane) > .tree-item-self {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  padding-block: 12px 4px;
+}
+:is(.backlink-pane, .outgoing-link-pane) > .tree-item-self:first-child {
+  padding-top: 4px;
+}
+:is(.backlink-pane, .outgoing-link-pane) > .tree-item-self .tree-item-inner {
+  font-weight: 500;
+}
+:is(.backlink-pane, .outgoing-link-pane) .tree-item-flair {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  background: none;
+}
+:is(.backlink-pane, .outgoing-link-pane) :is(.search-result-file-title, .outgoing-link-item) {
+  font-size: var(--font-ui-small);
+  font-weight: 400;
+  color: var(--text-normal);
+  min-height: 28px;
+  align-items: center;
+  border-radius: var(--radius-m);
+}
+:is(.backlink-pane, .outgoing-link-pane) :is(.search-result-file-title, .outgoing-link-item) .tree-item-inner {
+  font-weight: 400;
+}
+.outgoing-link-pane .outgoing-link-item > .tree-item-icon {
+  display: none;
+}
+/* Obsidian marks an unresolved link only by its icon. */
+.outgoing-link-pane .outgoing-link-item:has(.lucide-file-plus) {
+  color: var(--text-faint);
+}
+.outgoing-link-pane .tree-item-inner-subtext {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+/* The excerpt starts under the note's name: 24px is the title's own start
+   padding. The link it quotes is set off by colour, not a highlight. */
+.backlink-pane .search-result-file-matches {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  margin: 0 0 6px;
+}
+.backlink-pane .search-result-file-match {
+  padding: 2px 8px 2px 24px;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.backlink-pane .search-result-file-match:hover {
+  background-color: var(--background-modifier-hover);
+}
+.backlink-pane .search-result-file-matched-text {
+  background: none;
+  color: var(--text-normal);
+}
+
+/* ------------------------------------------------------------------
    LEFT SIDEBAR — FILE EXPLORER
    ------------------------------------------------------------------ */
 /* One label edge, one weight, a neutral selection: the row's text never
@@ -2294,11 +2362,14 @@ a.tag {
 }
 
 /* The fold mark is typed, as in the note: − open, + shut, in the cell face
-   so both take the same width. The chevron icon goes. */
-.nav-folder-title .collapse-icon svg.svg-icon {
+   so both take the same width. The chevron icon goes. The linked-notes
+   panels fold the same way. */
+.nav-folder-title .collapse-icon svg.svg-icon,
+:is(.backlink-pane, .outgoing-link-pane) .collapse-icon svg.svg-icon {
   display: none;
 }
-.nav-folder-title .collapse-icon::before {
+.nav-folder-title .collapse-icon::before,
+:is(.backlink-pane, .outgoing-link-pane) .collapse-icon::before {
   content: "\2212";
   font-family: var(--klartext-cell-font);
   font-size: var(--klartext-ui-font-size);
@@ -2306,7 +2377,8 @@ a.tag {
   color: var(--text-faint);
 }
 .nav-folder-title .collapse-icon.is-collapsed::before,
-.nav-folder.is-collapsed > .nav-folder-title .collapse-icon::before {
+.nav-folder.is-collapsed > .nav-folder-title .collapse-icon::before,
+:is(.backlink-pane, .outgoing-link-pane) .collapse-icon.is-collapsed::before {
   content: "+";
 }
 

@@ -66,13 +66,23 @@ settings:
     description: Live Preview draws a heading's level as a small #₁…#₆ in the margin, and hides the typed hashes so a heading never shifts. On, the marks go and the fold arrow returns to where Obsidian puts it; the column they hang in stays, so every block keeps its left edge, and the typed hashes stay hidden
     type: class-toggle
     default: false
+  - id: klartext-body-font
+    title: Body Font
+    description: The face of the note's text, in Live Preview and Reading view. Monospace is JetBrains Mono; sans is Fira Sans, the face of the headings. Either way the marks (dashes, numbers, checkboxes, heading badges, quote bars) stay in JetBrains Mono, so every block keeps its left edge
+    type: class-select
+    default: klartext-body-mono
+    options:
+      - label: Monospace (JetBrains Mono)
+        value: klartext-body-mono
+      - label: Sans (Fira Sans)
+        value: klartext-body-sans
   - id: klartext-title-font
     title: Note Title Font
-    description: The note's own title, above the text. Monospace matches the body it sits on; the heading face (Fira Sans) matches the headings below it. Size and weight are unchanged either way, so the title stays quieter than an H1
+    description: The note's own title, above the text. The body face matches the text it sits on, monospace or sans as Body Font sets it; the heading face (Fira Sans) matches the headings below it. Size and weight are unchanged either way, so the title stays quieter than an H1
     type: class-select
     default: klartext-title-mono
     options:
-      - label: Body monospace
+      - label: Body face
         value: klartext-title-mono
       - label: Heading sans
         value: klartext-title-sans
@@ -87,6 +97,14 @@ settings:
    theme.css as the "EMBEDDED FONTS" section; to refresh, put new .woff2
    subsets in ./fonts and run `python3 fonts/embed.py`.
    See docs/notes/embedded-fonts.md. */
+
+/* Style Settings → Body Font, sans: the note's text takes the heading face.
+   The marks keep --klartext-cell-font, so the marker column, the hanging
+   indent and every text edge stay where the monospace body puts them.
+   See docs/notes/sans-body.md. */
+body.klartext-body-sans {
+  --font-text-theme: var(--klartext-heading-font);
+}
 
 /* ------------------------------------------------------------------
    CSS VARIABLES — LIGHT MODE
@@ -286,8 +304,8 @@ body {
   --klartext-indent-unit:   var(--list-indent);
   /* The font stack for a marker token: the companion face first, so its
      empty glyphs hide the source characters, JetBrains Mono for the digits. */
-  --klartext-mark-font:     'Klartext Marks', var(--font-text-theme);
-  --klartext-mark-font-quote: 'Klartext Marks Quote', var(--font-text-theme);   /* blanks only the ">": for a callout header's combined token */
+  --klartext-mark-font:     'Klartext Marks', var(--klartext-cell-font);
+  --klartext-mark-font-quote: 'Klartext Marks Quote', var(--klartext-cell-font);   /* blanks only the ">": for a callout header's combined token */
   /* The narrow column (2ch = 1.2em) is what the mobile page padding and the
      <details> mark still use: what "- " measures in the body. */
   --klartext-marker-width:  calc(var(--klartext-font-size) * 1.2);
@@ -374,11 +392,12 @@ body {
   /* Obsidian combines these with the user's Interface/Monospace font choice
      into --font-interface and --font-monospace, so a picked font wins there.
      The note's own type stays the theme's: body and marks read
-     --font-text-theme (laid out on the 0.6em --klartext-cell, which a
-     proportional font would break); headings and titles read
+     --font-text-theme; the marks read --klartext-cell-font, the face whose
+     0.6em advance is --klartext-cell; headings and titles read
      --klartext-heading-font. tools/check-fonts.mjs holds this. */
   --klartext-heading-font:  'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-text-theme:        'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+  --klartext-cell-font:     'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+  --font-text-theme:        var(--klartext-cell-font);   /* Style Settings → Body Font re-points it (see FONTS) */
   --font-interface-theme:   var(--klartext-heading-font);
   --font-monospace-theme:   'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
 
@@ -877,7 +896,7 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
       width; transparent, so the overlapping glyphs are unseen.
       Not font-size: 0 — that gives an invisible, zero-height caret. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-formatting-header {
-  font-family: var(--font-text-theme);
+  font-family: var(--klartext-cell-font);
   font-size: inherit !important;
   letter-spacing: -1ch !important;
   color: transparent;
@@ -895,7 +914,7 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
   padding-right: var(--klartext-cell);                       /* the gap to the heading text: one cell, the same gap every list mark keeps */
   text-align: right;                                         /* marker against the text */
   vertical-align: baseline;                                  /* on the headline's baseline */
-  font-family: var(--font-text-theme);
+  font-family: var(--klartext-cell-font);
   font-size: var(--klartext-font-size);                     /* body-text size, not heading size */
   font-weight: 400;
   letter-spacing: 0;
@@ -1685,6 +1704,8 @@ hr,
 }
 .markdown-rendered ol > li::before {
   content: counter(list-item);
+  font-family: var(--klartext-cell-font);
+  font-variant-numeric: tabular-nums;
   display: flex;
   justify-content: flex-end;
   float: inline-start;
@@ -1778,7 +1799,7 @@ hr,
 }
 .markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul::before {
   content: "\2013";
-  font-family: var(--font-text-theme);
+  font-family: var(--klartext-cell-font);
   margin-inline-end: var(--klartext-cell);
   color: var(--text-faint);
 }
@@ -1849,6 +1870,7 @@ hr,
 }
 .markdown-rendered .list-bullet::before {
   content: "\2013";
+  font-family: var(--klartext-cell-font);
   font-size: var(--klartext-font-size);
   color: var(--text-faint);
 }
@@ -1860,6 +1882,7 @@ hr,
    1/--klartext-tab-size of a level. Not font-size: that collapses the guide.
    See docs/notes/live-preview-list-indent.md. */
 .markdown-source-view.mod-cm6 .cm-hmd-list-indent {
+  font-family: var(--klartext-cell-font);   /* a space is one cell, whatever the body face */
   word-spacing: calc(var(--list-indent) / var(--klartext-tab-size) - var(--klartext-cell));
 }
 .markdown-source-view.mod-cm6 .cm-hmd-list-indent > .cm-indent {
@@ -2176,22 +2199,25 @@ a.tag {
 /* ------------------------------------------------------------------
    LEFT SIDEBAR — FILE EXPLORER
    ------------------------------------------------------------------ */
+/* One label edge, one weight, a neutral selection: the row's text never
+   changes colour or weight, only its ground does. The side padding stays
+   Obsidian's, which hangs the fold mark in the same slot at every depth, so
+   a file's name starts where its sibling folder's does.
+   See docs/notes/sidebar-rows.md. */
 .nav-file-title,
 .nav-folder-title {
   /* font-size and font-family inherited from body */
   font-weight: 400;
   color: var(--text-normal);
   border-radius: var(--radius-m);
-  padding: 5px 6px;
+  min-height: 28px;
+  align-items: center;
+  padding-block: 4px;
 }
 
-.nav-file-title.is-active,
 .nav-file-title:hover,
 .nav-folder-title:hover {
   background-color: var(--background-modifier-hover) !important;
-}
-.nav-file-title:hover,
-.nav-folder-title:hover {
   color: var(--text-normal) !important;
 }
 
@@ -2203,14 +2229,34 @@ a.tag {
   outline-offset: 2px;
 }
 
+/* !important: Obsidian's active row sets its own colour and ground at a
+   higher specificity. */
 .nav-file-title.is-active {
-  color: var(--interactive-accent) !important;
-  font-weight: 500;
+  color: var(--text-normal) !important;
+  font-weight: 400;
+  background-color: var(--background-modifier-active-hover) !important;
 }
 
 .nav-folder-title-content {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-normal);
+}
+
+/* The fold mark is typed, as in the note: − open, + shut, in the cell face
+   so both take the same width. The chevron icon goes. */
+.nav-folder-title .collapse-icon svg.svg-icon {
+  display: none;
+}
+.nav-folder-title .collapse-icon::before {
+  content: "\2212";
+  font-family: var(--klartext-cell-font);
+  font-size: var(--klartext-ui-font-size);
+  line-height: 1;
+  color: var(--text-faint);
+}
+.nav-folder-title .collapse-icon.is-collapsed::before,
+.nav-folder.is-collapsed > .nav-folder-title .collapse-icon::before {
+  content: "+";
 }
 
 /* ------------------------------------------------------------------
@@ -3545,7 +3591,7 @@ svg[aria-roledescription] .cluster-label .nodeLabel {
   margin-left: calc(-1 * var(--klartext-marker-width));   /* == -width → net advance 0 */
   padding-right: 0.4em;                                    /* the gap to the title */
   text-align: right;
-  font-family: var(--font-text-theme);
+  font-family: var(--klartext-cell-font);
   font-weight: 400;
   color: var(--text-faint);
   user-select: none;

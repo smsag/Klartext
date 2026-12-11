@@ -41,6 +41,8 @@ FACES = [
     ("Fira Sans",      "normal", "500",     "FiraSans-500.woff2",         "FiraSans-500-ext.woff2"),
     ("Fira Sans",      "normal", "600",     "FiraSans-600.woff2",         "FiraSans-600-ext.woff2"),
     ("Fira Sans",      "normal", "700",     "FiraSans-700.woff2",         "FiraSans-700-ext.woff2"),
+    ("Fira Sans",      "italic", "400",     "FiraSans-Italic-400.woff2",  "FiraSans-Italic-400-ext.woff2"),
+    ("Fira Sans",      "italic", "700",     "FiraSans-Italic-700.woff2",  "FiraSans-Italic-700-ext.woff2"),
     ("JetBrains Mono", "normal", "400 700", "JetBrainsMono.woff2",        "JetBrainsMono-ext.woff2"),
     ("JetBrains Mono", "italic", "400 700", "JetBrainsMono-Italic.woff2", "JetBrainsMono-Italic-ext.woff2"),
 ]

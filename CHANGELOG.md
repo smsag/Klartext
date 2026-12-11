@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Body Font: monospace or sans.** A new Style Settings option sets the note's text in Fira Sans, the face of the headings, in Live Preview and Reading view. The marks don't follow it: the dash, the number, the checkbox, the heading badge, the hidden source characters, list indents and the `<details>` mark read a new token, `--klartext-cell-font` (JetBrains Mono), so the marker column and every text edge stay where the monospace body puts them. In a Reading-view test page in Chromium, list text, nested list text and the text after numbers 1 and 10 started at the same x in both faces. Not yet measured in Obsidian. Fira Sans Italic 400 and 700 are embedded for this, so italics are real faces. They add about 200 KB to `theme.css`. See `docs/notes/sans-body.md`.
+
+### Changed
+
+- **The file explorer's rows share one label edge, one weight and a neutral selection.** A folder's name is no longer 600 weight, and the active file is no longer 500 weight in the accent colour; the active row is marked by a grey ground (`--background-modifier-active-hover`) with its text unchanged. Rows are at least 28px tall. The rows no longer override Obsidian's inline padding, which reached only top-level rows. The fold chevron is a typed `−` (open) or `+` (shut), the marks a `<details>` block takes in the note. `tools/check-sidebar-rows.mjs` guards this. Not yet measured in Obsidian. See `docs/notes/sidebar-rows.md`.
+- **Note Title Font's first option is "Body face"** (was "Body monospace"), since the body can now be sans. The stored value is unchanged, so an existing choice carries over.
+
 ### Fixed
 
 - **A collapsed heading keeps its gap to the next heading** in Live Preview. Obsidian folds a section up to the line before the next heading, including the blank line that separated them, so the two headings sat with no gap between them. A collapsed heading that is followed by another heading now takes one blank line's height (`--klartext-blank-line`) as bottom padding, which is the gap it had while expanded.

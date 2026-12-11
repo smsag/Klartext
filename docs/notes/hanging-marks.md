@@ -7,6 +7,8 @@ Every top-level block starts its text on the paragraph edge. The marks hang in t
 - **Task box:** centred on the marker axis, the line the quote bar is drawn on. It is 0.8 body em wide, so it overflows the axis by half its width on each side.
 - **Heading:** its first letter starts on the marker axis (`--klartext-heading-hang`), less 0.04 heading em for a capital's side bearing. The `#ₙ` badge (Live Preview only) stays where it was, one cell before the mark column. On a phone it sits in the file margin, a fifth of a body em clear of the mark column.
 
+The note's title and its properties box start on the text edge too, in both modes, on desktop and phone. The box itself moves (as a code block's would), and Obsidian's 4px nudge to the left is taken back, so the box's edge is the text edge.
+
 Only a note's own blocks hang. A list, quote, callout or heading inside a quote, a callout or a list item keeps its column, or it would land on its parent's bar.
 
 ## How
@@ -26,6 +28,7 @@ Obsidian 1.15.1, a 16px body (14px on the phone class), monospace and sans, both
 | Quote bar, callout rule | 573.4 | 28.0 |
 | Task box centre | 573.9 | 28.5 |
 | Heading text box | 572.9 | 27.7 |
+| Title, properties box | on the text edge | on the text edge |
 
 A heading's ink is within about 1px of the axis: capitals differ in side bearing (H and D about 1px right, A about 1px left).
 

@@ -20,7 +20,7 @@ When Schreibstube shows Recommended in the sidebar, the theme gives it the same 
 - The interface face rather than the note's.
 - Its heading (the note's name) becomes a faint label with no rule under it.
 - Names are plain, not underlined links. A row takes a hover ground.
-- The file glyphs are hidden but keep their column, so the names stay on one edge. The line under each name already says in words what the glyph showed.
+- The file glyphs stay. Unlike a link in Outgoing links, a recommendation can be a PDF, a picture or a conversation, and the glyph tells which at a glance.
 - The relevance bars lose the accent: the count of lit bars still gives the level, and so does their label.
 - Edges: the label 8px in, the names on the rows' edge (`--schreibstube-related-rank: 25px`), the bars under the counts.
 

@@ -895,11 +895,29 @@ body {
 
 /* 1a) Reading view takes the same column on the desktop, so switching modes
        moves no text sideways and re-wraps no paragraph. Padded on the
-       sections inside the sizer, as Live Preview pads .cm-content, so title
-       and properties stay put. Only the note in a pane: popovers, embeds
-       and print keep their own edge. The phone has its own column (4b). */
+       sections inside the sizer, as Live Preview pads .cm-content; the
+       title and properties follow in 1b. Only the note in a pane: popovers,
+       embeds and print keep their own edge. The phone has its own column (4b). */
 body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:not(.markdown-preview-pusher):not(.mod-header):not(.mod-footer) {
   padding-left: var(--klartext-heading-prefix);
+}
+
+/* 1b) The title and the properties start on the text edge too, so the top
+       of the note shares the edge of everything under it. A margin, not a
+       padding: the properties box itself moves, as a code block's does.
+       !important: Obsidian sets the properties' side margins at a higher
+       specificity, and nudges the box 4px left with a transform, taken
+       back below. The phone's Reading view pads the whole view (4b). */
+.markdown-source-view.mod-cm6.is-live-preview :is(.inline-title, .metadata-container),
+body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .mod-header :is(.inline-title, .metadata-container) {
+  margin-inline-start: var(--klartext-heading-prefix) !important;
+}
+body.is-mobile .markdown-source-view.mod-cm6.is-live-preview :is(.inline-title, .metadata-container) {
+  margin-inline-start: var(--klartext-marker-width) !important;
+}
+.markdown-source-view.mod-cm6.is-live-preview .metadata-container,
+.markdown-reading-view .mod-header .metadata-container {
+  transform: none;
 }
 
 /* 2) Raw marks take no width, focused or not → no jump — but keep their font
@@ -2317,7 +2335,8 @@ a.tag {
 
 /* Schreibstube's Recommended, when it sits in the sidebar, joins the same
    list: the interface face, a faint label for its heading and no rule, plain
-   names, no file glyphs, and no accent on its relevance bars. Under the note
+   names and no accent on its relevance bars. Its file glyphs stay: they
+   tell a PDF or a picture from a note at a glance. Under the note
    (.schreibstube-recommended-footer) it stays as Schreibstube draws it.
    `body` out-ranks the plugin's own rules, whatever the load order. */
 body .schreibstube-related-notes {
@@ -2349,11 +2368,6 @@ body .schreibstube-related-notes .schreibstube-related-card-title {
   body .schreibstube-related-notes .schreibstube-related-card:hover {
     background-color: var(--background-modifier-hover);
   }
-}
-/* Hidden, not removed: its column keeps the names on one edge. The line
-   under the name says in words what the glyph showed. */
-body .schreibstube-related-notes .schreibstube-related-glyph {
-  visibility: hidden;
 }
 body .schreibstube-related-notes .schreibstube-related-relevance[data-level="high"] .is-lit {
   background: var(--text-normal);

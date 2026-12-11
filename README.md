@@ -25,9 +25,9 @@ one file and follow Obsidian's own light/dark setting.
   box, a quote its bar. A collapsible section opens with `+` and closes with `−`. A
   code block is headed by `</>` and its language as typed, between two hairlines.
   None of these are images, so they scale with your text size and match the body face.
-- **One left edge.** Every block starts its text on the same edge: paragraphs, list
-  items, numbered items, tasks, quotes and callouts. The marks hang in the margin to
-  its left: the dash and the number one column out, the quote bar and the callout rule
+- **One left edge.** Every block starts its text on the same edge: the title, the
+  properties, paragraphs, list items, numbered items, tasks, quotes and callouts.
+  The marks hang in the margin to its left: the dash and the number one column out, the quote bar and the callout rule
   on one vertical line, the task box centred on that line, and a heading starts on it
   too. The text keeps its edge whether you are reading the note, editing another
   line, or editing that very line. Wrapped lines return to that edge. Nested items

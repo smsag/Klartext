@@ -618,6 +618,18 @@ body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown
   padding-left: var(--klartext-heading-prefix);
 }
 
+.markdown-source-view.mod-cm6.is-live-preview :is(.inline-title, .metadata-container),
+body:not(.is-mobile) .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .mod-header :is(.inline-title, .metadata-container) {
+  margin-inline-start: var(--klartext-heading-prefix) !important;
+}
+body.is-mobile .markdown-source-view.mod-cm6.is-live-preview :is(.inline-title, .metadata-container) {
+  margin-inline-start: var(--klartext-marker-width) !important;
+}
+.markdown-source-view.mod-cm6.is-live-preview .metadata-container,
+.markdown-reading-view .mod-header .metadata-container {
+  transform: none;
+}
+
 .markdown-source-view.mod-cm6.is-live-preview .cm-formatting-header {
   font-family: var(--klartext-cell-font);
   font-size: inherit !important;
@@ -1666,10 +1678,6 @@ body .schreibstube-related-notes .schreibstube-related-card-title {
   body .schreibstube-related-notes .schreibstube-related-card:hover {
     background-color: var(--background-modifier-hover);
   }
-}
-
-body .schreibstube-related-notes .schreibstube-related-glyph {
-  visibility: hidden;
 }
 body .schreibstube-related-notes .schreibstube-related-relevance[data-level="high"] .is-lit {
   background: var(--text-normal);

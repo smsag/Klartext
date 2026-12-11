@@ -35,7 +35,7 @@ if (!has(`${PANES} .collapse-icon.is-collapsed::before`, "content", (v) => v ===
 // note it is Schreibstube's own design, and the theme leaves it alone.
 const SB = "body .schreibstube-related-notes";
 if (!has(`${SB} .schreibstube-related-card-title`, "text-decoration", (v) => v === "none")) failures.push("Recommended's names are still drawn as underlined links");
-if (!has(`${SB} .schreibstube-related-glyph`, "visibility", (v) => v === "hidden")) failures.push("Recommended keeps its file glyphs, or removes their column and moves the names off the rows' edge");
+if (all.some(({ arms, body }) => arms.some((a) => a.includes(".schreibstube-related-glyph")) && /(display|visibility)\s*:/.test(body))) failures.push("Recommended's file glyphs are hidden: they tell a PDF or a picture from a note at a glance");
 if (all.some(({ arms }) => arms.some((a) => a.includes(".schreibstube-recommended-footer")))) failures.push("a rule reaches Recommended under the note, which is Schreibstube's own design");
 
 report("the linked-notes panels lost their list look", failures, "linked notes: one weight, no cards, no highlight ground, typed fold marks; Recommended joins them in the sidebar only.");

@@ -1836,8 +1836,11 @@ hr,
   align-items: center;
   box-sizing: border-box;
   /* The column less the space Obsidian leaves before the text, in the
-     body's own face, so the text lands on the edge in either body. */
+     body's own face, so the text lands on the edge in either body. The
+     end padding makes up a space narrower than a cell, so the box stays
+     one cell short of the text, where every other mark sits. */
   width: calc(var(--klartext-col) - var(--klartext-font-size) * var(--klartext-space-advance));
+  padding-inline-end: calc(var(--klartext-font-size) * (0.6 - var(--klartext-space-advance)));
   margin: 0;
   /* The label is exactly the box's height, so it takes the box's place. */
   vertical-align: var(--klartext-checkbox-align);

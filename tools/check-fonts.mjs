@@ -87,6 +87,18 @@ for (const sel of cellRules) {
     failures.push(`${sel} does not read --klartext-cell-font: under a sans body the mark would leave the column`);
   }
 }
+// The space before a task's text stays in the body face: the label takes the
+// body's space off the column and pads back what a narrow space leaves, so the
+// box keeps its place and the text its edge in either body.
+for (const metric of ["--klartext-space-advance", "--klartext-cap-height"]) {
+  if (!all.some(({ arms, body }) => arms.includes("body.klartext-body-sans") && body.includes(`${metric}:`))) {
+    failures.push(`Body Font → Sans does not restate ${metric}: the task box and its text would sit on the monospace body's metrics`);
+  }
+}
+const label = ".markdown-source-view.mod-cm6.is-live-preview .HyperMD-task-line .task-list-label";
+if (!reads(label, "var(--klartext-space-advance)") || !/padding-inline-end:[^;]*0\.6 - var\(--klartext-space-advance\)/.test(all.filter(({ arms }) => arms.includes(label)).map(({ body }) => body).join(""))) {
+  failures.push("the Live Preview task label does not size itself from --klartext-space-advance with the end padding: under a sans body the box or the text leaves its place");
+}
 if (!reads("body.klartext-body-sans", "--font-text-theme: var(--klartext-heading-font)")) {
   failures.push("Body Font → Sans does not point --font-text-theme at --klartext-heading-font");
 }

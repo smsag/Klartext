@@ -1298,6 +1298,7 @@ hr,
   box-sizing: border-box;
 
   width: calc(var(--klartext-col) - var(--klartext-font-size) * var(--klartext-space-advance));
+  padding-inline-end: calc(var(--klartext-font-size) * (0.6 - var(--klartext-space-advance)));
   margin: 0;
 
   vertical-align: var(--klartext-checkbox-align);

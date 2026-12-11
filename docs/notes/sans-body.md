@@ -16,7 +16,7 @@ Every mark is laid out on one character cell of JetBrains Mono, `--klartext-cell
 
 Two things stay in the body face, so the theme restates their metrics when the body changes (`--klartext-space-advance`, `--klartext-cap-height`, set in FONTS):
 
-- **The space before a task's text.** Live Preview turns `[ ]` into a checkbox widget. The space after it opens the text span (`<span class="cm-list-1"> Ask at…</span>`), so its width is the body face's: 0.6em in JetBrains Mono, 0.265em in Fira Sans. The checkbox label is the column less that space. Before the label read the space from the body face, a sans body put task text 6px left of list text at a 16px body.
+- **The space before a task's text.** Live Preview turns `[ ]` into a checkbox widget. The space after it opens the text span (`<span class="cm-list-1"> Ask at…</span>`), so its width is the body face's: 0.6em in JetBrains Mono, 0.265em in Fira Sans. The checkbox label is the column less that space, and its end padding adds back what a narrow space leaves of a cell. That keeps the box one cell short of the text, like every other mark. Without the width, a sans body put task text 6px left of list text at a 16px body. Without the padding, the box moved 5.4px toward the text.
 - **The cap height a task box centres on.** 0.73em in JetBrains Mono, 0.689em in Fira Sans.
 
 Obsidian measures the hanging indent of a list line from the caret position after the marker token. A token in the cell face therefore puts the indent on the same edge in both bodies.
@@ -35,7 +35,7 @@ Fira Sans Italic 400 and 700, latin and latin-ext, are embedded from `@fontsourc
 
 ## Measured
 
-Obsidian 1.15.1 (Linux), 16px body, Live Preview and Reading view, mono and sans: the x where text starts was identical in all four for paragraphs (587.6px), list items, numbered items, tasks open and done, and quotes (606.8px), and nested items (626px).
+Obsidian 1.15.1 (Linux), 16px body, Live Preview and Reading view, mono and sans: the x where text starts was identical in all four for paragraphs (587.6px), list items, numbered items, tasks open and done, and quotes (606.8px), and nested items (626px). A task box spans 584.4–597.2px in all four.
 
 ## Not yet measured
 

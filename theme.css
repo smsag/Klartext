@@ -1614,7 +1614,7 @@ a.tag {
 }
 .outgoing-link-pane .tree-item-inner-subtext {
   font-size: var(--font-ui-smaller);
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .backlink-pane .search-result-file-matches {
@@ -1636,6 +1636,43 @@ a.tag {
 .backlink-pane .search-result-file-matched-text {
   background: none;
   color: var(--text-normal);
+}
+
+body .schreibstube-related-notes {
+
+  --schreibstube-related-rank: 25px;
+  font-family: var(--font-interface);
+}
+body .schreibstube-related-notes .schreibstube-related-header {
+  padding: 4px 0 0 8px;
+  border-bottom: 0;
+}
+body .schreibstube-related-notes .schreibstube-related-title {
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  color: var(--text-faint);
+}
+body .schreibstube-related-notes .schreibstube-related-list {
+  gap: 4px;
+  padding-inline-end: 8px;
+}
+body .schreibstube-related-notes .schreibstube-related-card {
+  padding-block: 4px;
+}
+body .schreibstube-related-notes .schreibstube-related-card-title {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  body .schreibstube-related-notes .schreibstube-related-card:hover {
+    background-color: var(--background-modifier-hover);
+  }
+}
+
+body .schreibstube-related-notes .schreibstube-related-glyph {
+  visibility: hidden;
+}
+body .schreibstube-related-notes .schreibstube-related-relevance[data-level="high"] .is-lit {
+  background: var(--text-normal);
 }
 
 .nav-file-title,

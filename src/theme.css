@@ -2290,7 +2290,7 @@ a.tag {
 }
 .outgoing-link-pane .tree-item-inner-subtext {
   font-size: var(--font-ui-smaller);
-  color: var(--text-faint);
+  color: var(--text-muted);   /* information, not decoration: faint is near 3:1 */
 }
 /* The excerpt starts under the note's name: 24px is the title's own start
    padding. The link it quotes is set off by colour, not a highlight. */
@@ -2313,6 +2313,50 @@ a.tag {
 .backlink-pane .search-result-file-matched-text {
   background: none;
   color: var(--text-normal);
+}
+
+/* Schreibstube's Recommended, when it sits in the sidebar, joins the same
+   list: the interface face, a faint label for its heading and no rule, plain
+   names, no file glyphs, and no accent on its relevance bars. Under the note
+   (.schreibstube-recommended-footer) it stays as Schreibstube draws it.
+   `body` out-ranks the plugin's own rules, whatever the load order. */
+body .schreibstube-related-notes {
+  /* Its edges onto the panels': the label 8px in, the names on the
+     rows' edge (25px), the bars under the counts. Measured in 1.15.1. */
+  --schreibstube-related-rank: 25px;
+  font-family: var(--font-interface);
+}
+body .schreibstube-related-notes .schreibstube-related-header {
+  padding: 4px 0 0 8px;
+  border-bottom: 0;
+}
+body .schreibstube-related-notes .schreibstube-related-title {
+  font-size: var(--font-ui-smaller);
+  font-weight: 500;
+  color: var(--text-faint);
+}
+body .schreibstube-related-notes .schreibstube-related-list {
+  gap: 4px;
+  padding-inline-end: 8px;
+}
+body .schreibstube-related-notes .schreibstube-related-card {
+  padding-block: 4px;
+}
+body .schreibstube-related-notes .schreibstube-related-card-title {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  body .schreibstube-related-notes .schreibstube-related-card:hover {
+    background-color: var(--background-modifier-hover);
+  }
+}
+/* Hidden, not removed: its column keeps the names on one edge. The line
+   under the name says in words what the glyph showed. */
+body .schreibstube-related-notes .schreibstube-related-glyph {
+  visibility: hidden;
+}
+body .schreibstube-related-notes .schreibstube-related-relevance[data-level="high"] .is-lit {
+  background: var(--text-normal);
 }
 
 /* ------------------------------------------------------------------

@@ -5,7 +5,8 @@
 // the quoted link with a yellow ground and puts a link icon on every row. Each
 // of those pulls the eye into the sidebar; this holds the theme's answer:
 // one weight, no card, no highlight ground, no link icons, typed fold marks,
-// and a faint row for a link that leads nowhere yet.
+// and a faint row for a link that leads nowhere yet. Schreibstube's
+// Recommended, in the sidebar, takes the same look.
 //
 // Static, so it runs without Obsidian:
 //     node tools/check-linked-notes.mjs
@@ -30,4 +31,11 @@ if (!has(".outgoing-link-pane .outgoing-link-item:has(.lucide-file-plus)", "colo
 if (!has(`${PANES} .collapse-icon::before`, "content", (v) => v === '"\\2212"')) failures.push("the panels do not fold with the typed − mark");
 if (!has(`${PANES} .collapse-icon.is-collapsed::before`, "content", (v) => v === '"+"')) failures.push("the panels do not fold with the typed + mark");
 
-report("the linked-notes panels lost their list look", failures, "linked notes: one weight, no cards, no highlight ground, typed fold marks.");
+// Schreibstube's Recommended joins the list in the sidebar only; under the
+// note it is Schreibstube's own design, and the theme leaves it alone.
+const SB = "body .schreibstube-related-notes";
+if (!has(`${SB} .schreibstube-related-card-title`, "text-decoration", (v) => v === "none")) failures.push("Recommended's names are still drawn as underlined links");
+if (!has(`${SB} .schreibstube-related-glyph`, "visibility", (v) => v === "hidden")) failures.push("Recommended keeps its file glyphs, or removes their column and moves the names off the rows' edge");
+if (all.some(({ arms }) => arms.some((a) => a.includes(".schreibstube-recommended-footer")))) failures.push("a rule reaches Recommended under the note, which is Schreibstube's own design");
+
+report("the linked-notes panels lost their list look", failures, "linked notes: one weight, no cards, no highlight ground, typed fold marks; Recommended joins them in the sidebar only.");

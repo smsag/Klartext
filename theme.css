@@ -927,6 +927,15 @@ body.is-mobile .markdown-rendered .copy-code-button {
   cursor: pointer;
 }
 
+body.is-mobile .markdown-source-view.mod-cm6 .code-block-flair::after {
+  width: 44px;
+  height: calc(var(--klartext-code-btn) + var(--klartext-code-inset) * 2);
+  -webkit-mask-position: calc(100% - var(--klartext-code-btn) * 0.19) center;
+  mask-position: calc(100% - var(--klartext-code-btn) * 0.19) center;
+  -webkit-mask-size: calc(var(--klartext-code-btn) * 0.62);
+  mask-size: calc(var(--klartext-code-btn) * 0.62);
+}
+
 @media (hover: hover) {
   .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin:not(:hover):not(:has(~ .HyperMD-codeblock:hover)) .code-block-flair::after,
   .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin:has(~ .HyperMD-codeblock-end ~ .HyperMD-codeblock:hover):not(:hover) .code-block-flair::after {

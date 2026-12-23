@@ -1343,6 +1343,19 @@ body.is-mobile .markdown-rendered .copy-code-button {
   cursor: pointer;
 }
 
+/* On a phone or tablet a press beside the glyph lands on the fence line and
+   opens the keyboard. The control takes a finger's width there and the fence
+   line's height, and no more, so the lines above and below keep their
+   presses; the glyph keeps its size and place. */
+body.is-mobile .markdown-source-view.mod-cm6 .code-block-flair::after {
+  width: 44px;
+  height: calc(var(--klartext-code-btn) + var(--klartext-code-inset) * 2);
+  -webkit-mask-position: calc(100% - var(--klartext-code-btn) * 0.19) center;
+  mask-position: calc(100% - var(--klartext-code-btn) * 0.19) center;
+  -webkit-mask-size: calc(var(--klartext-code-btn) * 0.62);
+  mask-size: calc(var(--klartext-code-btn) * 0.62);
+}
+
 /* Shown while the pointer is anywhere on its block, as Reading view does,
    and always where there is no pointer. A block is lines, so "on its block"
    is: this fence line is hovered, or a code line after it is, but not one
